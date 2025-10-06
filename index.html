@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html ng-app="registrationApp">
+<head>
+<meta charset="UTF-8">
+<title>Stylish Registration</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="RegistrationController">
+
+<div class="container">
+  <h1>Register</h1>
+  <form name="regForm" novalidate ng-submit="register()">
+
+    <!-- Name -->
+    <div class="form-group">
+      <input type="text" name="name" ng-model="user.name" ng-minlength="3" required>
+      <label>Name</label>
+      <span class="status-icon" ng-class="{'valid': regForm.name.$valid && regForm.name.$touched, 'invalid': regForm.name.$invalid && regForm.name.$touched}">
+        {{regForm.name.$valid && regForm.name.$touched ? '✔' : regForm.name.$invalid && regForm.name.$touched ? '✖' : ''}}
+      </span>
+      <span class="error" ng-show="regForm.name.$touched && regForm.name.$invalid">Min 3 characters</span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <input type="email" name="email" ng-model="user.email" required>
+      <label>Email</label>
+      <span class="status-icon" ng-class="{'valid': regForm.email.$valid && regForm.email.$touched, 'invalid': regForm.email.$invalid && regForm.email.$touched}">
+        {{regForm.email.$valid && regForm.email.$touched ? '✔' : regForm.email.$invalid && regForm.email.$touched ? '✖' : ''}}
+      </span>
+      <span class="error" ng-show="regForm.email.$touched && regForm.email.$invalid">Invalid email</span>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <input type="{{showPassword ? 'text' : 'password'}}" name="password" ng-model="user.password" ng-minlength="6" required ng-change="checkStrength()">
+      <label>Password</label>
+      <span class="toggle-pass" ng-click="showPassword = !showPassword">{{showPassword ? 'Hide' : 'Show'}}</span>
+      <span class="status-icon" ng-class="{'valid': regForm.password.$valid && regForm.password.$touched, 'invalid': regForm.password.$invalid && regForm.password.$touched}">
+        {{regForm.password.$valid && regForm.password.$touched ? '✔' : regForm.password.$invalid && regForm.password.$touched ? '✖' : ''}}
+      </span>
+      <div class="strength-meter">
+        <div class="strength-bar" ng-style="{'width': strength + '%', 'background': strengthColor}"></div>
+      </div>
+      <span class="error" ng-show="regForm.password.$touched && regForm.password.$invalid">Min 6 characters</span>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <input type="{{showPassword ? 'text' : 'password'}}" name="confirmPassword" ng-model="user.confirmPassword" required pw-check="user.password">
+      <label>Confirm Password</label>
+      <span class="status-icon" ng-class="{'valid': regForm.confirmPassword.$valid && regForm.confirmPassword.$touched, 'invalid': regForm.confirmPassword.$invalid && regForm.confirmPassword.$touched}">
+        {{regForm.confirmPassword.$valid && regForm.confirmPassword.$touched ? '✔' : regForm.confirmPassword.$invalid && regForm.confirmPassword.$touched ? '✖' : ''}}
+      </span>
+      <span class="error" ng-show="regForm.confirmPassword.$touched && regForm.confirmPassword.$invalid">Passwords must match</span>
+    </div>
+
+    <button type="submit" ng-disabled="regForm.$invalid">Register</button>
+  </form>
+</div>
+
+</body>
+</html>
